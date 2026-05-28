@@ -19,6 +19,7 @@ class DriverProfile(models.Model):
     user = models.OneToOneField(CustomUser, on_delete=models.CASCADE, related_name='driver_profile')
     license_image = models.ImageField(upload_to='licenses/', null=True, blank=True)
     vehicle_number = models.CharField(max_length=50, null=True, blank=True)
+    approved = models.BooleanField(default=False)
 
     def __str__(self):
         return f"Driver: {self.user.username}"
@@ -37,6 +38,9 @@ class WasteRequest(models.Model):
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='PENDING')
     assigned_driver = models.ForeignKey(CustomUser, on_delete=models.SET_NULL, null=True, blank=True, related_name='assigned_requests')
     timestamp = models.DateTimeField(auto_now_add=True)
+    latitude = models.DecimalField(max_digits=12, decimal_places=9, null=True, blank=True)
+    longitude = models.DecimalField(max_digits=12, decimal_places=9, null=True, blank=True)
+    live_tracking = models.BooleanField(default=False)
 
     def __str__(self):
         return f"Request {self.id} - {self.waste_type} ({self.status})"

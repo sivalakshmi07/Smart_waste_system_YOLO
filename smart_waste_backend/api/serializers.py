@@ -26,10 +26,17 @@ class DriverProfileSerializer(serializers.ModelSerializer):
         fields = ['license_image', 'vehicle_number']
 
 class WasteRequestSerializer(serializers.ModelSerializer):
+    customer_name = serializers.CharField(source='user.username', read_only=True)
+    customer_phone = serializers.CharField(source='user.phone', read_only=True)
+    driver_name = serializers.CharField(source='assigned_driver.username', read_only=True)
+    driver_phone = serializers.CharField(source='assigned_driver.phone', read_only=True)
+    driver_email = serializers.CharField(source='assigned_driver.email', read_only=True)
+    driver_vehicle = serializers.CharField(source='assigned_driver.driver_profile.vehicle_number', read_only=True)
+
     class Meta:
         model = WasteRequest
         fields = '__all__'
-        read_only_fields = ['waste_type', 'disposal_method', 'status', 'assigned_driver']
+        read_only_fields = ['user', 'status', 'assigned_driver']
 
 class PaymentSerializer(serializers.ModelSerializer):
     class Meta:
